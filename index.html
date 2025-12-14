@@ -154,39 +154,5 @@ actionBtn.addEventListener('touchend',e=>isBreaking=false);
 function updatePlayer(){
     const speed=0.1;
     let forward = new THREE.Vector3(Math.sin(yaw),0,Math.cos(yaw));
-    let right = new THREE.Vector3(Math.sin(yaw+Math.PI/2),0,Math.cos(yaw+Math.PI/2));
-    let move = forward.clone().multiplyScalar(player.dirZ).add(right.clone().multiplyScalar(player.dirX));
-    move.setLength(speed);
-    player.x += move.x;
-    player.z += move.z;
-
-    player.velocityY -= 0.01;
-    let nextY = player.y + player.velocityY;
-    if(nextY>0){ player.y=nextY; player.canJump=false; } else { player.velocityY=0; player.canJump=true; player.y=0; }
-
-    camera.position.set(player.x,player.y+0.5,player.z);
-    camera.rotation.set(pitch,yaw,0);
-}
-
-// ---- BLOCK PLACEMENT/REMOVAL ----
-function handleBlocks(){
-    const targetX = Math.floor(player.x + Math.sin(yaw)*2);
-    const targetY = Math.floor(player.y);
-    const targetZ = Math.floor(player.z + Math.cos(yaw)*2);
-    if(isBreaking){
-        world.children = world.children.filter(b=>!(Math.floor(b.position.x)===targetX && Math.floor(b.position.y)===targetY && Math.floor(b.position.z)===targetZ));
-    }
-}
-
-// ---- ANIMATION LOOP ----
-function animate(){
-    requestAnimationFrame(animate);
-    updatePlayer();
-    handleBlocks();
-    renderer.render(scene,camera);
-}
-animate();
-
-</script>
-</body>
-</html>
+    let right = new THREE.Vector3(Math.sin(yaw+Math.PI/2),0,
+    plzayer.z += move.z;
